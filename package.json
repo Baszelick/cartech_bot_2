@@ -5,9 +5,12 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:backend": "tsc -p tsconfig.backend.json",
+    "build:all": "npm run build:backend && npm run build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy": "tgcloud push"
+    "deploy": "npm run build:all && tgcloud push",
+    "migrate": "tgcloud migrate"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

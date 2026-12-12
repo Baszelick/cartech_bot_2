@@ -1,0 +1,15 @@
+<nav class="menu">
+  <h2 class="menu__label">Управление</h2>
+
+  @for (item of menuItems; track item.route) {
+    <a class="menu__item" [routerLink]="item.route">
+      <app-icon [name]="item.icon" [size]="24" />
+
+      <div class="menu__content">
+        <span class="menu__title">{{ item.label }}</span>
+        <span class="menu__description">{{ item.description }}</span>
+      </div>
+
+    </a>
+  }
+</nav>

@@ -1,0 +1,16 @@
+<header class="header">
+  <div class="header__brand">
+    <app-image-logo
+      [size]="32"
+      borderRadius="8px"
+      imageColor="#ffffff"
+      backgroundColor="var(--color-brand-blue)"
+    />
+    <span class="header__brand-text">Car<span>Tech</span></span>
+  </div>
+
+  <div class="header__profile">
+    {{ auth.user()?.firstName }}
+    <span class="header__role">{{ roleLabel() }}</span>
+  </div>
+</header>

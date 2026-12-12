@@ -1,0 +1,7 @@
+<h1>CarTech</h1>
+
+<p>Привет, {{ auth.user()?.firstName }}!</p>
+
+<p>Роль: {{ auth.user()?.role }}</p>
+
+<p>Администратор: {{ auth.isAdmin() }}</p>

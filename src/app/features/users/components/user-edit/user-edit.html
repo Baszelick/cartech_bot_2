@@ -1,0 +1,60 @@
+<dialog #dialog class="user-edit" aria-labelledby="user-edit-title" (cancel)="$event.preventDefault(); close()">
+  <h2 id="user-edit-title" class="user-edit__title">Редактирование пользователя</h2>
+
+  <div class="user-edit__info">
+    <span>{{ user().firstName }} {{ user().lastName }}</span>
+  </div>
+
+  <fieldset class="user-edit__fields" [disabled]="userForm().submitting()">
+  <label class="user-edit__field">
+    Роль пользователя
+
+    <select [formField]="userForm.role">
+      <option value="">Без роли</option>
+
+      @for (role of roles; track role) {
+        <option [value]="role">
+          {{ USER_ROLE_LABELS[role] }}
+        </option>
+      }
+    </select>
+
+    @if (userForm.role().invalid()) {
+      @for (error of userForm.role().errors(); track $index) {
+        <span class="user-edit__error">
+          {{ error.message }}
+        </span>
+      }
+    }
+  </label>
+
+  <label class="user-edit__checkbox">
+    <input
+      type="checkbox"
+      [formField]="userForm.isActive"
+    />
+    Пользователь активен
+  </label>
+
+  </fieldset>
+  <div class="user-edit__actions">
+    <button
+      type="button"
+      (click)="close()"
+      [disabled]="userForm().submitting()"
+    >
+      Отмена
+    </button>
+
+    <button
+      type="button"
+      (click)="save()"
+      [disabled]="userForm().invalid() || userForm().submitting()"
+    >
+      {{ userForm().submitting() ? 'Сохранение...' : 'Сохранить' }}
+    </button>
+  </div>
+  @if (saveError(); as message) {
+    <p class="user-edit__error" role="alert">{{ message }}</p>
+  }
+</dialog>

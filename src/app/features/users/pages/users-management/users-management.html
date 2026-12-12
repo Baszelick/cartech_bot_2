@@ -1,0 +1,71 @@
+<h2 class="users__label">Пользователи</h2>
+
+<div class="users__tabs">
+  <button
+    type="button"
+    class="users__tab"
+    (click)="activeTab.set('all')"
+    [attr.aria-pressed]="activeTab() === 'all'"
+    [class.users__tab--active]="activeTab() === 'all'"
+  >
+    Все ({{ users().length }})
+  </button>
+
+  <button
+    type="button"
+    class="users__tab"
+    (click)="activeTab.set('pending')"
+    [attr.aria-pressed]="activeTab() === 'pending'"
+    [class.users__tab--active]="activeTab() === 'pending'"
+  >
+    Ожидают ({{ pendingUsers().length }})
+  </button>
+</div>
+
+@if (loading()) {
+  <p>Загрузка пользователей...</p>
+} @else if (error(); as message) {
+  <div class="users__state users__error" role="alert">
+    <p>{{ message }}</p>
+    <button type="button" (click)="loadUsers()">
+      Повторить
+    </button>
+  </div>
+} @else {
+
+
+  <div class="users__list">
+    @for (user of displayedUsers(); track user.id) {
+      <button class="users__item" type="button" (click)="selectedUser.set(user)">
+        <app-icon name="user" [size]="24" />
+
+        <div class="users__info">
+        <span class="users__name">
+          {{ user.firstName }} {{ user.lastName }}
+        </span>
+
+          <span class="users__role">
+          {{ user.role ? USER_ROLE_LABELS[user.role] : 'Нет роли' }}
+        </span>
+
+          <span
+            class="users__status"
+            [class.users__status--active]="user.isActive"
+          >
+          {{ user.isActive ? 'Активен' : 'Неактивен' }}
+        </span>
+        </div>
+      </button>
+    } @empty {
+      <p>Пользователи не найдены</p>
+    }
+  </div>
+
+  @if (selectedUser(); as user) {
+    <app-user-edit
+      [user]="user"
+      (saved)="onSaved($event)"
+      (closed)="selectedUser.set(null)"
+    />
+  }
+}
